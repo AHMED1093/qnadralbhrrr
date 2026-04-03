@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>🌟 اعتذار</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --dp:#c07c1a;--mid:#e0a84a;--lt:#f5d98b;
+  --gl:#f0b840;--or:#d4690a;
+  --td:#4a2e08;--ts:#8a5c1a;
+  --sh:rgba(192,124,26,.22);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;touch-action:none;}
+body{font-family:'Tajawal',sans-serif;background:#fdf3dc;}
+
+.bg{position:fixed;inset:0;z-index:0;
+  background:linear-gradient(145deg,#fdf3dc 0%,#fce8b8 45%,#fdf3dc 100%);}
+.bg::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 25% 20%,rgba(240,184,64,.35) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 75%,rgba(212,105,10,.2) 0%,transparent 55%);
+  animation:bgS 8s ease-in-out infinite alternate;}
+@keyframes bgS{from{opacity:.6}to{opacity:1}}
+
+#bgP{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+.fp{position:absolute;bottom:-40px;animation:fUp linear infinite;opacity:0;}
+@keyframes fUp{
+  0%{transform:translateY(0)rotate(0);opacity:0}8%{opacity:.5}
+  92%{opacity:.1}100%{transform:translateY(-110vh)rotate(20deg);opacity:0}}
+
+.sd{position:fixed;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,#fff 0%,var(--lt) 60%,transparent 100%);
+  animation:tw ease-in-out infinite;}
+@keyframes tw{0%,100%{opacity:.1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+
+/* ===== الصفحات ===== */
+.pages{position:fixed;inset:0;z-index:10;display:flex;
+  transition:transform .7s cubic-bezier(.77,0,.175,1);}
+.page{min-width:100vw;width:100vw;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  padding:1.2rem;flex-direction:column;}
+
+/* ===== الكارد ===== */
+.card{background:rgba(255,252,240,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-radius:2.4rem;padding:2.4rem 2rem 2.2rem;
+  width:100%;max-width:400px;
+  box-shadow:0 10px 50px var(--sh),0 0 0 1.5px rgba(224,168,74,.4),0 2px 0 rgba(255,255,255,.9) inset;
+  text-align:center;position:relative;overflow:hidden;
+  animation:cIn .9s cubic-bezier(.34,1.56,.64,1) both;}
+.card::before{content:'';position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(ellipse at 50% 0%,rgba(245,217,139,.3) 0%,transparent 65%);pointer-events:none;}
+@keyframes cIn{from{opacity:0;transform:scale(.75)translateY(35px)}to{opacity:1;transform:scale(1)translateY(0)}}
+
+.ico{font-size:4.5rem;display:block;margin-bottom:.4rem;
+  animation:iP 1.5s ease-in-out infinite;
+  filter:drop-shadow(0 4px 14px rgba(192,124,26,.4));line-height:1.1;}
+@keyframes iP{0%,100%{transform:scale(1)}30%{transform:scale(1.12)}65%{transform:scale(1.06)}}
+
+.badge{display:inline-block;
+  background:linear-gradient(135deg,var(--or),var(--gl));
+  color:#fff;border-radius:50px;padding:.26rem 1rem;
+  font-size:.9rem;font-weight:700;margin-bottom:.6rem;
+  box-shadow:0 3px 10px var(--sh);}
+
+.heading{font-family:'Dancing Script',cursive;
+  font-size:clamp(1.65rem,6vw,2.1rem);
+  color:var(--td);line-height:1.4;margin-bottom:1.6rem;}
+
+/* ===== زر نعم ===== */
+.btn-yes{
+  background:linear-gradient(135deg,var(--or),var(--gl));
+  color:#fff;border:none;border-radius:50px;
+  padding:.82rem 0;width:200px;
+  font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:700;
+  cursor:pointer;box-shadow:0 5px 20px var(--sh);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;touch-action:manipulation;
+  display:block;margin:0 auto;}
+.btn-yes::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(255,255,255,.2),transparent);
+  border-radius:inherit;pointer-events:none;}
+.btn-yes:active{transform:scale(.95);}
+
+/* ===== زر لا — position:fixed دائماً ===== */
+#btnNo{
+  position:fixed;z-index:9999;
+  background:rgba(255,250,235,.92);
+  color:var(--ts);
+  border:2px solid var(--lt);
+  border-radius:50px;
+  padding:.72rem 1.6rem;
+  font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:500;
+  cursor:pointer;
+  white-space:nowrap;
+  user-select:none;-webkit-user-select:none;
+  touch-action:none;
+  box-shadow:0 3px 14px var(--sh);
+  /* بدون transition في البداية */
+  transition:none;
+}
+
+/* ===== زر التالي ===== */
+.btn-next{
+  background:linear-gradient(135deg,var(--or),var(--gl));
+  color:#fff;border:none;border-radius:50px;
+  padding:.78rem 2.2rem;
+  font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;
+  cursor:pointer;box-shadow:0 5px 20px var(--sh);
+  margin-top:1.3rem;transition:transform .2s;
+  position:relative;overflow:hidden;touch-action:manipulation;
+  display:block;margin:1.3rem auto 0;}
+.btn-next::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(255,255,255,.2),transparent);
+  border-radius:inherit;pointer-events:none;}
+.btn-next:active{transform:scale(.95);}
+
+/* ===== صفحة 3 ===== */
+.wish-title{font-family:'Dancing Script',cursive;
+  font-size:clamp(1.5rem,5.5vw,1.9rem);color:var(--dp);margin-bottom:.8rem;}
+.wish-list{list-style:none;text-align:right;}
+.wish-list li{font-size:clamp(.92rem,3.8vw,1.05rem);color:var(--td);
+  line-height:1.9;padding:.18rem 0;
+  opacity:0;transform:translateX(16px);
+  transition:opacity .5s,transform .5s;}
+.wish-list li.show{opacity:1;transform:translateX(0);}
+.wish-list li::before{content:'🌟 ';font-size:.82em;}
+.final-ico{font-size:2.6rem;display:block;margin-bottom:.5rem;
+  animation:iP 1.4s ease-in-out infinite;
+  filter:drop-shadow(0 4px 14px rgba(192,124,26,.4));}
+
+/* ===== الدوتس ===== */
+.dots{display:flex;gap:.5rem;justify-content:center;margin-top:.9rem;}
+.dot{width:8px;height:8px;border-radius:50%;
+  background:rgba(192,124,26,.2);transition:background .4s,transform .3s;}
+.dot.on{background:var(--dp);transform:scale(1.4);}
+
+/* ===== انفجار ===== */
+.bh{position:fixed;pointer-events:none;z-index:9999;animation:bA ease-out forwards;}
+@keyframes bA{
+  0%{transform:translate(0,0)scale(.3)rotate(0);opacity:1}
+  100%{transform:translate(var(--dx),var(--dy))scale(1.4)rotate(var(--r));opacity:0}}
+
+@media(max-width:380px){
+  .card{padding:1.7rem 1.2rem 1.6rem;}
+  .ico{font-size:3.8rem;}
+  .heading{font-size:1.55rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div id="bgP"></div>
+
+<!-- زر لا — موجود دائماً في الـ DOM -->
+<button id="btnNo">لا 😤</button>
+
+<div class="pages" id="pages">
+
+  <!-- ===== صفحة 1 ===== -->
+  <div class="page">
+    <div class="card">
+      <span class="ico">🪼</span>
+      <span class="badge">ام راس اكلجج 🌟</span>
+      <!-- ✏️ السؤال الأول -->
+      <p class="heading">تسامحيني؟ 💛</p>
+      <button class="btn-yes" id="yes1">أي والله 💛</button>
+    </div>
+    <div class="dots">
+      <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+  </div>
+
+  <!-- ===== صفحة 2 ===== -->
+  <div class="page">
+    <div class="card">
+      <span class="ico">🌻</span>
+      <span class="badge">وسؤال ثاني 🌟</span>
+      <!-- ✏️ السؤال الثاني -->
+      <p class="heading">يعني ماكو دراما بعد؟</p>
+      <button class="btn-yes" id="yes2">أي والله 💛</button>
+    </div>
+    <div class="dots">
+      <div class="dot"></div><div class="dot on"></div><div class="dot"></div>
+    </div>
+  </div>
+
+  <!-- ===== صفحة 3 ===== -->
+  <div class="page">
+    <div class="card">
+      <span class="final-ico">🌟</span>
+      <!-- ✏️ العنوان -->
+      <p class="wish-title">شوفي يقنادر البحر🪼</p>
+      <ul class="wish-list" id="wishList">
+        <!-- ✏️ الوعود -->
+        <li>الصراحه ما يهون علي احد يزعل علي </li>
+        <li>لااا ومنو اية تزعل منيي!!</li>
+        <li>ف اسف على "مدري شسويت" </li>
+        <li>وو دعبلي يله اريد اكمل دراسه </li>
+        <li>بخوت والله مو سادس </li>
+      </ul>
+      <button class="btn-next" id="btnRestart">من البداية 🌻</button>
+    </div>
+    <div class="dots">
+      <div class="dot"></div><div class="dot"></div><div class="dot on"></div>
+    </div>
+  </div>
+
+</div>
+
+<audio id="bgM" loop preload="auto">
+   <source src="music.mp3" type="audio/mp3"/>
+</audio>
+
+<script>
+  const audio = document.getElementById('bgM');
+
+const tryPlay = setInterval(() => {
+  audio.play()
+    .then(() => {
+      clearInterval(tryPlay);
+      console.log("اشتغل 🔥");
+    })
+    .catch(() => {});
+}, 1000);
+/* ===== باك غراوند ===== */
+const PP=['✨','🌟','💫','🌻','⭐','🌼','💛','🍀'];
+const bgP=document.getElementById('bgP');
+function mkP(){
+  const e=document.createElement('span');e.className='fp';
+  e.textContent=PP[Math.random()*PP.length|0];
+  e.style.cssText=`left:${Math.random()*100}vw;font-size:${.7+Math.random()*1.2}rem;
+    animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*5}s`;
+  bgP.appendChild(e);e.addEventListener('animationend',()=>e.remove());
+}
+for(let i=0;i<14;i++)mkP();
+setInterval(mkP,900);
+for(let i=0;i<20;i++){
+  const d=document.createElement('div');d.className='sd';
+  const s=4+Math.random()*8;
+  d.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}vw;top:${Math.random()*100}vh;
+    animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*3}s`;
+  document.body.appendChild(d);
+}
+
+/* ===== انفجار ===== */
+function burst(cx,cy,n){
+  for(let i=0;i<n;i++){
+    const e=document.createElement('span');e.className='bh';
+    e.textContent=PP[Math.random()*PP.length|0];
+    const a=Math.random()*Math.PI*2,r=80+Math.random()*200;
+    e.style.cssText=`left:${cx}px;top:${cy}px;font-size:${1+Math.random()*1.3}rem;
+      --dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;--r:${Math.random()*360}deg;
+      animation-duration:${.7+Math.random()*.8}s`;
+    document.body.appendChild(e);
+    e.addEventListener('animationend',()=>e.remove());
+  }
+}
+
+/* ===== الصفحات ===== */
+const pagesEl=document.getElementById('pages');
+const btnNo=document.getElementById('btnNo');
+const yes1=document.getElementById('yes1');
+const yes2=document.getElementById('yes2');
+let cur=0;
+let escCnt=0;
+let activeYes=yes1;
+
+function goTo(n){
+  cur=n;
+  pagesEl.style.transform=`translateX(${n*100}vw)`;
+  if(n<2){
+    // أعد ضبط العداد وزر نعم
+    escCnt=0;
+    activeYes = n===0 ? yes1 : yes2;
+    activeYes.style.transform='scale(1)';
+    btnNo.textContent='لا 😤';
+    // ضع زر لا تحت زر نعم مباشرة
+    placeNoUnderYes();
+    btnNo.style.display='';
+  } else {
+    btnNo.style.display='none';
+    showPage3();
+  }
+}
+
+/* ===== وضع زر لا تحت زر نعم ===== */
+function placeNoUnderYes(){
+  // نستخدم setTimeout صغير لضمان أن الصفحة انتقلت
+  setTimeout(()=>{
+    const W=window.innerWidth;
+    const H=window.innerHeight;
+    // نضعه في وسط الشاشة أسفل زر نعم بـ 60px
+    const noW=btnNo.offsetWidth  || 140;
+    const noH=btnNo.offsetHeight || 46;
+    const nx=(W-noW)/2;
+    const ny=(H/2)+ 40;
+    btnNo.style.transition='none';
+    btnNo.style.left=nx+'px';
+    btnNo.style.top =Math.min(ny, H-noH-30)+'px';
+  },80);
+}
+
+/* ===== الهروب ===== */
+const funnyTxt=[
+  'لا 😤','لا! 🙅','مو راضي 😒','ابتعد 😠',
+  'مستحيل 😤','لا ابداً 🫣','حاول ثاني 😅',
+  'مو بيصير 😂','لا لا لا 🙈','فكر ثاني 😏'
+];
+
+function runAway(fromX,fromY){
+  if(cur>=2) return;
+  escCnt++;
+  const mg=20;
+  const maxX=window.innerWidth -btnNo.offsetWidth -mg;
+  const maxY=window.innerHeight-btnNo.offsetHeight-mg;
+  const bx=parseFloat(btnNo.style.left)||(window.innerWidth/2);
+  const by=parseFloat(btnNo.style.top) ||(window.innerHeight/2);
+  const dx=fromX-bx-btnNo.offsetWidth/2;
+  const dy=fromY-by-btnNo.offsetHeight/2;
+  const dist=Math.sqrt(dx*dx+dy*dy)||1;
+  const spd=210+Math.random()*160;
+  let nx=bx-(dx/dist)*spd+(Math.random()-.5)*70;
+  let ny=by-(dy/dist)*spd+(Math.random()-.5)*70;
+  nx=Math.min(Math.max(mg,nx),maxX);
+  ny=Math.min(Math.max(mg,ny),maxY);
+  btnNo.style.transition='left .25s cubic-bezier(.34,2,.64,1),top .25s cubic-bezier(.34,2,.64,1)';
+  btnNo.style.left=nx+'px';
+  btnNo.style.top =ny+'px';
+  btnNo.textContent=funnyTxt[escCnt%funnyTxt.length];
+  if(activeYes){
+    const sc=Math.min(1+escCnt*.09,2.1);
+    activeYes.style.transition='transform .3s ease';
+    activeYes.style.transform=`scale(${sc})`;
+  }
+}
+
+/* أحداث الهروب */
+btnNo.addEventListener('mouseenter',e=>runAway(e.clientX,e.clientY));
+btnNo.addEventListener('mousemove', e=>runAway(e.clientX,e.clientY));
+btnNo.addEventListener('touchstart',function(e){
+  e.preventDefault();e.stopPropagation();
+  runAway(e.touches[0].clientX,e.touches[0].clientY);
+},{passive:false});
+btnNo.addEventListener('touchend', e=>e.preventDefault(),{passive:false});
+btnNo.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+btnNo.addEventListener('click',    e=>{e.preventDefault();e.stopPropagation();});
+
+/* ===== زر نعم 1 ===== */
+function doYes1(cx,cy){
+  burst(cx,cy,22);
+  btnNo.style.display='none';
+  setTimeout(()=>goTo(1),300);
+}
+yes1.addEventListener('click',e=>doYes1(e.clientX,e.clientY));
+yes1.addEventListener('touchend',e=>{
+  e.preventDefault();doYes1(e.changedTouches[0].clientX,e.changedTouches[0].clientY);
+},{passive:false});
+
+/* ===== زر نعم 2 ===== */
+function doYes2(cx,cy){
+  burst(cx,cy,30);
+  btnNo.style.display='none';
+  setTimeout(()=>goTo(2),350);
+}
+yes2.addEventListener('click',e=>doYes2(e.clientX,e.clientY));
+yes2.addEventListener('touchend',e=>{
+  e.preventDefault();doYes2(e.changedTouches[0].clientX,e.changedTouches[0].clientY);
+},{passive:false});
+
+/* ===== صفحة 3 ===== */
+function showPage3(){
+  burst(window.innerWidth/2,window.innerHeight*.3,22);
+  const items=document.querySelectorAll('#wishList li');
+  items.forEach(li=>li.classList.remove('show'));
+  items.forEach((li,i)=>setTimeout(()=>li.classList.add('show'),400+i*380));
+}
+
+/* ===== إعادة ===== */
+const rb=document.getElementById('btnRestart');
+function doRestart(){
+  document.getElementById('bgM').pause();
+  document.getElementById('bgM').currentTime=0;
+  goTo(0);
+}
+rb.addEventListener('click',doRestart);
+rb.addEventListener('touchend',e=>{e.preventDefault();doRestart();},{passive:false});
+
+/* ===== تهيئة أولية — نضع الزر فوراً ===== */
+// نضعه في المنتصف مؤقتاً ثم نحركه بعد التحميل
+btnNo.style.left=(window.innerWidth/2-70)+'px';
+btnNo.style.top =(window.innerHeight/2+40)+'px';
+activeYes=yes1;
+
+window.addEventListener('load',()=>{
+  placeNoUnderYes();
+});
+window.addEventListener('resize',()=>{
+  if(cur<2) placeNoUnderYes();
+});
+</script>
+</body>
+</html>
